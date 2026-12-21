@@ -3,61 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact Eric Guan | Ottawa, Canada</title>
-  <meta name="description" content="Contact Erjia (Eric) Guan about research, speaking and collaboration. Email, LinkedIn and CV.">
-  <meta name="theme-color" content="#f8f9f5">
+  <title>Contact | Erjia (Eric) Guan</title>
+  <meta name="description" content="Email and LinkedIn for Erjia (Eric) Guan, environmental systems researcher in Ottawa, Canada.">
   <link rel="canonical" href="https://erjiag.github.io/contact.html">
-  <link rel="preload" href="fraunces.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="dm-sans.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="cv.css">
 </head>
-<body class="contact-page" id="top">
-  <a class="skip" href="#contact">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap bar">
-      <a href="./" class="mark" aria-label="Eric Guan, home">EG<span>.</span></a>
-      <button type="button" class="menu-toggle" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
-      <nav id="navigation" aria-label="Main">
-        <a href="./#about">About</a>
-        <a href="./#research">Research</a>
-        <a href="./#experience">Experience</a>
-        <a href="./#publications">Publications</a>
-        <a class="contact-link" href="contact.html" aria-current="page">Contact me <span aria-hidden="true">↗</span></a>
-      </nav>
+<body class="contact">
+  <header class="identity">
+    <div>
+      <a class="name" href="./">Erjia (Eric) Guan<span class="degree">, MASc</span></a>
+      <p class="byline">Environmental Systems Researcher <span>Ottawa, Ontario, Canada</span></p>
+    </div>
+    <div class="actions">
+      <a class="primary" href="GuanCV.pdf" download>Download CV (PDF)</a>
+      <a href="./">Back to CV</a>
     </div>
   </header>
-  <main id="contact" class="wrap contact-content">
-    <div class="contact-intro">
-      <p class="eyebrow location">Ottawa, Canada</p>
-      <h1>Contact me</h1>
-      <p class="bio">Have a question about my research or an idea for a collaboration? Email is the best way to reach me.</p>
-      <p class="languages">I speak English, French and Mandarin Chinese.</p>
-    </div>
-    <div class="channels">
-      <div class="channel">
-        <div>
-          <p class="eyebrow">Email</p>
-          <a href="mailto:eric.guan@mail.utoronto.ca" class="email">eric.guan@mail.utoronto.ca</a>
-          <p id="copy-result" class="sr-only" role="status"></p>
-        </div>
-        <button class="copy" type="button" aria-label="Copy email address" hidden>Copy</button>
+  <main id="contact">
+    <h1>Contact me</h1>
+    <p>For research enquiries, collaborations or speaking invitations, please contact me by email.</p>
+    <dl class="list">
+      <div>
+        <dt>Email</dt>
+        <dd>
+          <a id="email" href="mailto:eric.guan@mail.utoronto.ca">eric.guan@mail.utoronto.ca</a>
+          <button type="button" id="copy" aria-label="Copy email address" hidden>Copy</button>
+          <span role="status" id="status"></span>
+        </dd>
       </div>
-      <a class="channel" href="https://www.linkedin.com/in/eric-guan-5b301a1bb/" target="_blank" rel="noopener noreferrer">
-        <span><span class="eyebrow">LinkedIn</span>Eric Guan</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="channel" href="GuanCV.pdf" download>
-        <span><span class="eyebrow">Curriculum vitae · PDF</span>Download my CV</span>
-        <span class="arrow" aria-hidden="true">↓</span>
-      </a>
-    </div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/eric-guan-5b301a1bb/" target="_blank" rel="noopener noreferrer">linkedin.com/in/eric-guan-5b301a1bb</a></dd></div>
+      <div><dt>Location</dt><dd>Ottawa, Ontario, Canada</dd></div>
+      <div><dt>Languages</dt><dd>English, French and Mandarin Chinese</dd></div>
+    </dl>
   </main>
   <footer>
-    <div class="wrap foot">
-      <span>© 2026 Erjia (Eric) Guan</span>
-      <a href="./"><span aria-hidden="true">←</span> Back to home</a>
-    </div>
+    <span>© 2026 Erjia Guan</span>
+    <a href="./">Curriculum vitae</a>
   </footer>
+  <script>
+    const button = document.getElementById('copy');
+    const email = document.getElementById('email');
+    const statusText = document.getElementById('status');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      button.hidden = false;
+      let timer;
+      button.addEventListener('click', async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(email.textContent);
+          statusText.textContent = 'Copied';
+        } catch {
+          window.getSelection().selectAllChildren(email);
+          statusText.textContent = 'Address selected. Use the Copy command on your device.';
+        }
+        timer = setTimeout(() => { statusText.textContent = ''; }, 3200);
+      });
+    }
+  </script>
 </body>
 </html>
